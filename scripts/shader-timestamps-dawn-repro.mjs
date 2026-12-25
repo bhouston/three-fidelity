@@ -112,7 +112,8 @@ async function sample(mode) {
   const rows = pipelines.map((_, index) => ({
     pass: (process.env.RAW_TIMESTAMP_HEAVY === '0'
       ? ['cheap-0', 'cheap-1', 'cheap-2']
-      : ['cheap-before', 'expensive', 'cheap-after'])[index],
+      : ['cheap-before', 'expensive', 'cheap-after']
+    )[index],
     startNs: times[index * 2].toString(),
     endNs: times[index * 2 + 1].toString(),
     startMs: Number(times[index * 2] - origin) / 1e6,
