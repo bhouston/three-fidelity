@@ -34,11 +34,11 @@ const isStandard = (material: unknown): material is MeshStandardMaterial =>
 export function detectMirrorFaces(mesh: Mesh): MirrorFace[] {
   const material = mesh.material;
   if (Array.isArray(material) || !isStandard(material)) return [];
-  const textured = !!(material.metalnessMap || material.roughnessMap);
+  const textured = !!(material.metalnessMap ?? material.roughnessMap);
   const smooth = material.metalness >= MIN_METALNESS && material.roughness <= MAX_ROUGHNESS;
   if (!(textured ? NAME_HINT.test(mesh.name) || NAME_HINT.test(material.name) : smooth)) return [];
   const position = mesh.geometry.getAttribute('position');
-  if (!position) return [];
+  if (!mesh.geometry.hasAttribute('position')) return [];
 
   mesh.updateWorldMatrix(true, false);
   const index = mesh.geometry.index;
@@ -87,7 +87,7 @@ export function findMirrorPlanes(scene: Scene): MirrorPlane[] {
   const planes: MirrorPlane[] = [];
   scene.traverse((object) => {
     const mesh = object as Mesh;
-    if (!mesh.isMesh) return;
+    if (!(object as Partial<Mesh>).isMesh) return;
     for (const { normal, point } of detectMirrorFaces(mesh))
       planes.push({ normal, point, color: (mesh.material as MeshStandardMaterial).color });
   });
@@ -112,7 +112,7 @@ export function createMirrors(scene: Scene): Mirrors {
   }[] = [];
   scene.updateMatrixWorld(true);
   const meshes: Mesh[] = [];
-  scene.traverse((object) => (object as Mesh).isMesh && meshes.push(object as Mesh));
+  scene.traverse((object) => (object as Partial<Mesh>).isMesh && meshes.push(object as Mesh));
   for (const mesh of meshes) {
     const faces = detectMirrorFaces(mesh);
     if (faces.length === 0) continue;

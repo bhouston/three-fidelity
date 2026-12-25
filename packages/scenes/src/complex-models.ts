@@ -1,7 +1,7 @@
+import type { BufferGeometry } from 'three';
 import {
   ACESFilmicToneMapping,
   Box3,
-  BufferGeometry,
   CircleGeometry,
   DirectionalLight,
   EquirectangularReflectionMapping,
@@ -98,7 +98,7 @@ export function flipWinding(geometry: BufferGeometry): void {
     }
   }
   const normal = geometry.getAttribute('normal');
-  if (normal) {
+  if (geometry.hasAttribute('normal')) {
     for (let i = 0; i < normal.count; i++) normal.setXYZ(i, -normal.getX(i), -normal.getY(i), -normal.getZ(i));
     normal.needsUpdate = true;
   }
@@ -119,7 +119,7 @@ async function createModel(
   const span = bounds.getSize(new Vector3()).length();
   if (!Number.isFinite(span) || span <= 0) throw new Error(`Empty model: ${entry.file}`);
   model.traverse((child) => {
-    if ((child as Mesh).isMesh) {
+    if ((child as Partial<Mesh>).isMesh) {
       const mesh = child as Mesh;
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       // Raster shadow maps treat transmission as opaque. Let glass admit direct sunlight.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BufferGeometry, Float32BufferAttribute, Group, Line, LineBasicMaterial, LineLoop } from 'three';
+import type { Line } from 'three';
+import { BufferGeometry, Float32BufferAttribute, Group, LineBasicMaterial, LineLoop } from 'three';
 import { normalizeLineLoops } from './line-loops.js';
 
 describe('closed line compatibility', () => {

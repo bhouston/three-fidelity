@@ -10,7 +10,7 @@ declare module 'three/addons/tsl/display/TemporalReprojectNode.js' {
 
 // WebGPU addon in the pinned fork; the published @types/three does not include it yet.
 declare module 'three/addons/lighting/LightProbeGrid.js' {
-  import { Light, Vector3 } from 'three';
+  import type { Light, Vector3 } from 'three';
   import type { WebGPURenderer } from 'three/webgpu';
   import type { Scene } from 'three';
   export class LightProbeGrid extends Light {

@@ -98,7 +98,8 @@ export function prepareAtlas(scene, density = 16, maxSize = 2048) {
         parent = Array.from({ length: count }, (_, i) => i),
         directions = new Uint8Array(count),
         owners = new Map();
-      const root = (i) => {
+      const root = (start) => {
+        let i = start;
         while (parent[i] !== i) {
           parent[i] = parent[parent[i]];
           i = parent[i];
@@ -208,6 +209,7 @@ export function prepareAtlas(scene, density = 16, maxSize = 2048) {
       }
       dimensions = potpack(charts);
       if (Math.max(dimensions.w, dimensions.h) <= maxSize) break;
+      // oxlint-disable-next-line eslint/no-param-reassign -- the parameter is the starting value of the shrinking density.
       density *= 0.75;
       if (density < 0.1) throw new Error('Light bake atlas exceeds chart budget');
     }

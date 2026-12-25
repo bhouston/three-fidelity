@@ -1,4 +1,4 @@
-import { DoubleSide, Matrix4, Mesh, Ray, Vector3, type BufferGeometry, type Scene } from 'three';
+import { DoubleSide, type Matrix4, Mesh, Ray, Vector3, type BufferGeometry, type Scene } from 'three';
 import { MeshBVH, StaticGeometryGenerator } from 'three-mesh-bvh';
 
 /** Snapshot visible, transformed, skinned/morphed and instanced triangles without changing borrowed meshes. */
@@ -121,7 +121,9 @@ export function relocateProbe(origin: Vector3, spacing: Vector3, trace: Geometry
   return { position, offset: position.clone().sub(origin), valid };
 }
 
-export function octDecode(x: number, y: number) {
+export function octDecode(u: number, v: number) {
+  let x = u;
+  let y = v;
   let z = 1 - Math.abs(x) - Math.abs(y);
   if (z < 0) {
     const oldX = x;
@@ -132,7 +134,9 @@ export function octDecode(x: number, y: number) {
 }
 
 /** Mirror octahedral edge texels (including corners) so bilinear filtering crosses spherical seams. */
-export function octBorderTexel(x: number, y: number, size: number): [number, number] {
+export function octBorderTexel(u: number, v: number, size: number): [number, number] {
+  let x = u;
+  let y = v;
   if (x < 0) {
     x = 0;
     y = size - 1 - y;

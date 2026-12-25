@@ -50,7 +50,7 @@ const types = {
 };
 const servers = [];
 async function serve(prefix) {
-  const server = createServer(async (req, res) => {
+  const respond = async (req, res) => {
     try {
       const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
       if (!path.startsWith(prefix)) throw new Error('Unknown prefix');
@@ -63,7 +63,8 @@ async function serve(prefix) {
       res.statusCode = 404;
       res.end('Not found');
     }
-  });
+  };
+  const server = createServer((req, res) => void respond(req, res));
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   servers.push(server);
   return `http://127.0.0.1:${server.address().port}${prefix}`;
@@ -127,6 +128,7 @@ try {
   await page.goto(website, { waitUntil: 'networkidle0' });
   if (!uiOnly) {
     const hardware = await page.evaluate(async () => {
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- navigator.gpu is absent without WebGPU.
       const adapter = await navigator.gpu?.requestAdapter();
       const gpu = adapter
         ? ['vendor', 'architecture', 'device', 'description'].map((key) => adapter.info[key] ?? '').join(' ')

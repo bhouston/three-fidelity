@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DirectionalLight, Mesh, MeshPhysicalMaterial, PerspectiveCamera, Vector3 } from 'three';
+import type { DirectionalLight, Mesh, PerspectiveCamera } from 'three';
+import { MeshPhysicalMaterial, Vector3 } from 'three';
 import { complexModelScenes } from '../../../scenes/src/complex-models.js';
 import { createNodeSceneContext } from '../../../scenes/src/node.js';
 import { disposeSceneInstance } from '../../../scenes/src/lifecycle.js';
@@ -20,7 +21,7 @@ describe('complex model assets', () => {
       model!.traverseVisible((object) => {
         if ((object as PerspectiveCamera).isPerspectiveCamera) embedded ??= object as PerspectiveCamera;
         const mesh = object as Mesh;
-        if (!mesh.isMesh) return;
+        if (!(object as Partial<Mesh>).isMesh) return;
         originals.set(mesh, mesh.geometry);
         for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
           if (definition.name.endsWith('-w')) {

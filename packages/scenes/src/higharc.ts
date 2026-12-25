@@ -31,7 +31,7 @@ async function createDogwood(ctx: SceneContext): Promise<SceneInstance> {
 
   const model = (await ctx.loadGLTF('models/gltf/Dogwood.glb')).scene;
   model.traverse((child) => {
-    if ((child as Mesh).isMesh) {
+    if ((child as Partial<Mesh>).isMesh) {
       child.castShadow = true;
       child.receiveShadow = true;
     }

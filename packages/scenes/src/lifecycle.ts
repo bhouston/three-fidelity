@@ -9,7 +9,7 @@ export function disposeSceneInstance(setup: SceneInstance): void {
   const textures = new Set<Texture>();
   const collect = (scene: SceneInstance['scene']) => {
     scene.traverse((object) => {
-      const mesh = object as Mesh;
+      const mesh = object as Partial<Mesh>;
       if (mesh.geometry) geometries.add(mesh.geometry);
       for (const material of Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : []) {
         materials.add(material);

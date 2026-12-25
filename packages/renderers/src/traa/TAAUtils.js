@@ -196,10 +196,11 @@ const logarithmicToPerspectiveDepth = (depth, cameraNearFar) => {
 function halton(index, base) {
   let fraction = 1;
   let result = 0;
-  while (index > 0) {
+  let i = index;
+  while (i > 0) {
     fraction /= base;
-    result += fraction * (index % base);
-    index = Math.floor(index / base);
+    result += fraction * (i % base);
+    i = Math.floor(i / base);
   }
 
   return result;

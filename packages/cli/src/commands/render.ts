@@ -143,7 +143,7 @@ export const command = defineCommand({
             'scene',
           ),
           renderer: selectNames(
-            registry.renderers.filter((r) => argv.renderers !== undefined || r.enabled !== false).map((r) => r.id),
+            registry.renderers.filter((r) => argv.renderers !== undefined || r.enabled).map((r) => r.id),
             argv.renderers ?? '*',
             'renderer',
           ),
@@ -165,7 +165,7 @@ export const command = defineCommand({
     const enabled = cliRendererNames.filter((name) => {
       const profile = profilesByName.get(name)!;
       const id = hierarchyImageName(profile.renderer, profile.hierarchyExperiment);
-      return registry.renderers.some((r) => r.id === id && r.enabled !== false);
+      return registry.renderers.some((r) => r.id === id && r.enabled);
     });
     const profiles = selectNames(
       argv.renderers === undefined ? enabled : cliRendererNames,
@@ -247,6 +247,7 @@ export const command = defineCommand({
         }
       },
     );
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- the lane callbacks set failed.
     if (failed) process.exitCode = 1;
   },
 });

@@ -1,6 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { NoToneMapping, PerspectiveCamera, Scene, Vector3 } from 'three';
 import type { SceneInstance } from '@three-fidelity/scenes';
+import type * as ThreeWebGPU from 'three/webgpu';
 import { createThreeNewRenderer } from './three-new.js';
 import { hierarchyExperiments, ssgiWorkExperiments } from './types.js';
 import { ssgi } from './ssgi-fast/SSGINode.js';
@@ -9,7 +10,7 @@ import { newSSR } from './ssr/NewSSRNode.js';
 // Build the real TSL graph without a GPU, and inspect the actual nodes and owned targets.
 const state = vi.hoisted(() => ({ targets: [] as { dispose(): void }[] }));
 vi.mock('three/webgpu', async (original) => ({
-  ...(await original<typeof import('three/webgpu')>()),
+  ...(await original<typeof ThreeWebGPU>()),
   WebGPURenderer: class {
     shadowMap = { enabled: false };
     async init() {}

@@ -1,4 +1,5 @@
-import { Mesh, MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
+import type { MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
+import { Mesh } from 'three';
 import { describe, expect, it } from 'vitest';
 import { getScene, listSceneNames } from './index.js';
 import type { SceneContext } from './types.js';

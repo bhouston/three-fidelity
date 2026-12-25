@@ -5,17 +5,65 @@
     "correctness": "error",
     "suspicious": "warn"
   },
-  "plugins": ["eslint", "typescript", "oxc", "unicorn", "react", "jsx-a11y"],
+  "plugins": ["eslint", "typescript", "oxc", "unicorn", "react", "jsx-a11y", "import"],
   "rules": {
+    "eslint/eqeqeq": "error",
+    "eslint/no-param-reassign": "error",
     "eslint/no-underscore-dangle": "off",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "import/no-named-as-default": "off",
+    "import/no-named-as-default-member": "off",
+    "import/no-unassigned-import": "off",
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off",
-    "react/rules-of-hooks": "error"
+    "react/rules-of-hooks": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-deprecated": "error",
+    "typescript/no-misused-promises": [
+      "error",
+      {
+        "checksVoidReturn": {
+          "attributes": false
+        }
+      }
+    ],
+    "typescript/no-unnecessary-condition": [
+      "error",
+      {
+        "allowConstantLoopConditions": true
+      }
+    ],
+    "typescript/prefer-nullish-coalescing": [
+      "error",
+      {
+        "ignorePrimitives": {
+          "string": true
+        }
+      }
+    ],
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      {
+        "considerDefaultExhaustiveForUnions": true
+      }
+    ],
+    "unicorn/prefer-node-protocol": "error"
   },
   "overrides": [
     {
+      "files": [
+        "packages/renderers/src/ssgi-fast/SSGINode.js",
+        "packages/renderers/src/ssr-pr/SSRNode.js",
+        "packages/renderers/src/ssr/NewSSRNode.js"
+      ],
+      "rules": {
+        "typescript/no-unnecessary-boolean-literal-compare": "off"
+      }
+    },
+    {
       "files": ["**/*.test.ts", "**/*.test.tsx"],
-      "plugins": ["eslint", "typescript", "oxc", "unicorn", "react", "jsx-a11y", "vitest"]
+      "plugins": ["eslint", "typescript", "oxc", "unicorn", "react", "jsx-a11y", "import", "vitest"]
     }
   ],
   "options": {

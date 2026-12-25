@@ -1,3 +1,4 @@
+/* oxlint-disable typescript/no-unnecessary-condition -- types are inferred from null defaults and browser globals that may be absent. */
 // GPU-independent installation; use before calling a renderer factory.
 // No Node imports: the same helper can be loaded by the CLI or browser harness.
 // Example:

@@ -454,7 +454,7 @@ async function load() {
     const restoreCamera = savedScene === config.scene;
     if (restoreCamera && savedPosition) active.setup.camera.position.fromArray(savedPosition);
     controls = new OrbitControls(active.setup.camera, active.canvas);
-    controls.target.fromArray((restoreCamera && savedTarget) || active.setup.target.toArray());
+    controls.target.fromArray(restoreCamera && savedTarget ? savedTarget : active.setup.target.toArray());
     controls.update();
     controls.enableDamping = true;
     controls.addEventListener('change', () => {

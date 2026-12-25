@@ -674,9 +674,9 @@ class SSRNode extends Node {
    * @param {number} width - The width of the effect.
    * @param {number} height - The height of the effect.
    */
-  setSize(width, height) {
-    width = Math.round(this.resolutionScale * width);
-    height = Math.round(this.resolutionScale * height);
+  setSize(fullWidth, fullHeight) {
+    const width = Math.round(this.resolutionScale * fullWidth);
+    const height = Math.round(this.resolutionScale * fullHeight);
 
     this._resolution.value.set(width, height);
     this._ssrRenderTarget.setSize(width, height);
@@ -727,9 +727,7 @@ class SSRNode extends Node {
       return;
     }
 
-    if (this._importanceEnvironment === null) {
-      this._importanceEnvironment = new ImportanceSampledEnvironment(this.envImportanceSampling);
-    }
+    this._importanceEnvironment ??= new ImportanceSampledEnvironment(this.envImportanceSampling);
 
     this._importanceEnvironment.updateFrom(hdr);
     this._buildSSRMaterial();

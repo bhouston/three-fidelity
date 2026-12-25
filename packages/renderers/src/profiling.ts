@@ -74,7 +74,7 @@ export function createWebGPUProfiler(renderer: TimestampRenderer): PipelineProfi
     const previous = name;
     name =
       (Array.isArray(nodes) ? nodes : [nodes])
-        .map((node) => (node as { name?: string })?.name)
+        .map((node) => (node as { name?: string } | undefined)?.name)
         .filter(Boolean)
         .join(', ') || 'Compute';
     try {
@@ -152,6 +152,7 @@ export function createWebGLProfiler(gl: WebGL2RenderingContext): PipelineProfile
     ],
     beginFrame(frame) {
       const query = gl.createQuery();
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- createQuery returns null on a lost context.
       if (!query) {
         invalidSamples++;
         return;
@@ -233,6 +234,7 @@ export async function completeRenderer(renderer: unknown): Promise<void> {
 
 export function createRendererProfiler(renderer: unknown): PipelineProfiler {
   const gpu = renderer as TimestampRenderer & { getContext?: () => WebGL2RenderingContext };
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- the renderer may be a WebGL renderer without a backend.
   if (gpu.backend && typeof gpu.resolveTimestampsAsync === 'function') return createWebGPUProfiler(gpu);
   if (gpu.getContext) return createWebGLProfiler(gpu.getContext());
   return unsupported('Renderer has no timing adapter');
