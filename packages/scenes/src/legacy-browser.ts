@@ -7,7 +7,7 @@ import { LDrawUtils } from 'three/addons/utils/LDrawUtils.js';
 
 export async function loadBrowserLDraw(url: string, library: string): Promise<Object3D> {
   const loader = new LDrawLoader();
-  loader.setConditionalLineMaterial(LDrawConditionalLineMaterial as never);
+  loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);
   await loader.preloadMaterials(library + 'colors/ldcfgalt.ldr');
   loader.setPartsLibraryPath(library + 'complete/ldraw/');
   const response = await fetch(url);
@@ -24,7 +24,7 @@ export async function loadBrowserLDraw(url: string, library: string): Promise<Ob
   const lines: Object3D[] = [];
   model.traverse((object) => {
     if ((object as { isLineSegments?: boolean }).isLineSegments) lines.push(object);
-    if ((object as Mesh).isMesh) ((object as Mesh).material as MeshStandardMaterial).roughness *= 0.25;
+    if ((object as Partial<Mesh>).isMesh) ((object as Mesh).material as MeshStandardMaterial).roughness *= 0.25;
   });
   for (const line of lines) line.removeFromParent();
   return model;
@@ -33,13 +33,15 @@ export async function loadBrowserCollada(url: string): Promise<Object3D> {
   const scene = (await new ColladaLoader().loadAsync(url))!.scene;
   scene.scale.setScalar(1);
   scene.traverse((object) => {
-    const material = (object as Mesh).material as MeshStandardMaterial & { isMeshPhongMaterial?: boolean };
+    const material = (object as Mesh).material as
+      | (MeshStandardMaterial & { isMeshPhongMaterial?: boolean })
+      | undefined;
     if (material?.isMeshPhongMaterial)
       (object as Mesh).material = new MeshStandardMaterial({
         color: material.color,
         roughness: material.roughness || 0,
         metalness: material.metalness || 0,
-        map: material.map || null,
+        map: material.map ?? null,
       });
   });
   return scene;

@@ -1,10 +1,10 @@
-import { Line, LineLoop, type Object3D } from 'three';
+import { Line, type LineLoop, type Object3D } from 'three';
 
 /** Express closed strips as ordinary lines, supported by both Three rendering backends. */
 export function normalizeLineLoops(root: Object3D): void {
   const loops: LineLoop[] = [];
   root.traverse((object) => {
-    if ((object as LineLoop).isLineLoop) loops.push(object as LineLoop);
+    if ((object as Partial<LineLoop>).isLineLoop) loops.push(object as LineLoop);
   });
   for (const loop of loops) {
     if (!loop.parent) throw new Error('A scene root cannot be a LineLoop');

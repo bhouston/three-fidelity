@@ -47,12 +47,12 @@ describe('Node legacy asset loading', () => {
       const scene = await createNodeSceneContext(dir).loadCollada!('scene.dae');
       let material: MeshStandardMaterial | undefined;
       scene.traverse((object) => {
-        if ((object as Mesh).isMesh) material = (object as Mesh).material as MeshStandardMaterial;
+        if ((object as Partial<Mesh>).isMesh) material = (object as Mesh).material as MeshStandardMaterial;
       });
       expect(material?.isMeshStandardMaterial).toBe(true);
       if (!material?.map) throw new Error('Expected decoded material texture');
       expect((material.map as DataTexture).image.data).toEqual(new Uint8Array([255, 0, 0, 255]));
-      expect(material?.map?.flipY).toBe(true);
+      expect(material.map.flipY).toBe(true);
       expect(Object.getOwnPropertyDescriptor(globalThis, 'document')).toEqual(documentBefore);
     } finally {
       await rm(dir, { recursive: true, force: true });
@@ -76,7 +76,7 @@ describe('Node legacy asset loading', () => {
       const scene = await createNodeSceneContext(dir).loadLDraw!('scene.mpd');
       let triangles = 0;
       scene.traverse((object) => {
-        if ((object as Mesh).isMesh) triangles += (object as Mesh).geometry.getAttribute('position').count / 3;
+        if ((object as Partial<Mesh>).isMesh) triangles += (object as Mesh).geometry.getAttribute('position').count / 3;
       });
       expect(triangles).toBeGreaterThan(0);
     } finally {

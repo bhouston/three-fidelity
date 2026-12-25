@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Box3, Triangle, Vector3, type Light, type Mesh } from 'three';
+import { Box3, Triangle, Vector3, type Light, type Material, type Mesh } from 'three';
 import { getScene } from './index.js';
 import { createNodeSceneContext } from './node.js';
 
@@ -40,10 +40,10 @@ it.each(['model-bedroom', 'model-bedroom-w'])(
     const { scene } = await getScene(name).create(createNodeSceneContext());
     for (const portal of ['mesh_69', 'mesh_70']) expect(scene.getObjectByName(portal)?.visible).toBe(false);
     for (const curtain of ['Curtains_0001', 'Curtains_0002']) {
-      const mesh = scene.getObjectByName(curtain) as import('three').Mesh;
+      const mesh = scene.getObjectByName(curtain) as Mesh;
       expect(mesh.visible).toBe(true);
       expect(mesh.castShadow).toBe(false);
-      expect((mesh.material as import('three').Material).transparent).toBe(true);
+      expect((mesh.material as Material).transparent).toBe(true);
     }
     expect(scene.getObjectByName('Window_0001')?.castShadow).toBe(true);
   },

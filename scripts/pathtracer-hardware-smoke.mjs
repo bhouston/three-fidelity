@@ -7,7 +7,7 @@ const require = createRequire(new URL('../submodules/fidelity-kit/packages/cli/p
 const puppeteer = require('puppeteer');
 const sharp = require('sharp');
 const root = resolve('packages/playground/dist');
-const server = createServer(async (request, response) => {
+const respond = async (request, response) => {
   try {
     if (request.url === '/probe.html') {
       response.setHeader('Content-Type', 'text/html');
@@ -22,7 +22,8 @@ const server = createServer(async (request, response) => {
     response.statusCode = 404;
     response.end();
   }
-});
+};
+const server = createServer((request, response) => void respond(request, response));
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 let browser;
 try {
@@ -34,6 +35,7 @@ try {
   const probe = await browser.newPage();
   await probe.goto('http://127.0.0.1:' + server.address().port + '/probe.html');
   const hardware = await probe.evaluate(async () => {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- navigator.gpu is absent without WebGPU.
     const adapter = await navigator.gpu?.requestAdapter();
     const gpu = adapter
       ? ['vendor', 'architecture', 'device', 'description'].map((key) => adapter.info[key] ?? '').join(' ')

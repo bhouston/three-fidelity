@@ -47,7 +47,7 @@ interface ModelEntry {
 
 const meshes = (model: Object3D): Mesh[] => {
   const result: Mesh[] = [];
-  model.traverse((c) => (c as Mesh).isMesh && result.push(c as Mesh));
+  model.traverse((c) => (c as Partial<Mesh>).isMesh && result.push(c as Mesh));
   return result;
 };
 const physical = (mesh: Mesh) => mesh.material as MeshPhysicalMaterial;

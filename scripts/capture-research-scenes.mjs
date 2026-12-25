@@ -43,6 +43,7 @@ try {
   const probe = await browser.newPage();
   await probe.goto(values['root-url']);
   const hardware = await probe.evaluate(async () => {
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- navigator.gpu is absent without WebGPU.
     const adapter = await navigator.gpu?.requestAdapter();
     const gpu = adapter
       ? ['vendor', 'architecture', 'device', 'description'].map((key) => adapter.info[key] ?? '').join(' ')

@@ -37,6 +37,7 @@ export function compareEntries(baseline: ReportEntry, candidate: ReportEntry): B
 export function parseReport(value: unknown): BenchmarkReport {
   if (!value || typeof value !== 'object') throw new Error('Expected a benchmark report');
   const report = value as BenchmarkReport;
+  /* oxlint-disable typescript/no-unnecessary-condition -- validates untrusted report JSON */
   if (
     report.schemaVersion !== 1 ||
     typeof report.id !== 'string' ||
@@ -95,5 +96,6 @@ export function parseReport(value: unknown): BenchmarkReport {
       return compareEntries(baseline, candidate);
     });
   }
+  /* oxlint-enable typescript/no-unnecessary-condition */
   return report;
 }

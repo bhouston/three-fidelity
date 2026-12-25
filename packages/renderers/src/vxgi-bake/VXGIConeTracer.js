@@ -111,6 +111,7 @@ export function createConeTracer(volume, options = {}) {
     // AO falloff 1 / ( 1 + r / aoDistance )
 
     const aoFalloff =
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- callers pass a distance; the type comes from the null default.
       aoDistance !== null
         ? select(aoDistance.greaterThan(0), float(1).div(max(aoDistance, 1e-6)), float(0)).toConst()
         : null;

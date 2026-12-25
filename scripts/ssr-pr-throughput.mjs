@@ -25,6 +25,7 @@ try {
     const request = navigator.gpu.requestAdapter.bind(navigator.gpu);
     navigator.gpu.requestAdapter = async (...args) => {
       const adapter = await request(...args);
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- older Chrome has no adapter.info.
       if (!adapter || adapter.isFallbackAdapter || adapter.info?.isFallbackAdapter || adapter.info?.vendor !== 'nvidia')
         throw Error('Physical NVIDIA WebGPU adapter required');
       return adapter;

@@ -448,9 +448,9 @@ class SSGINode extends Node {
    * @param {number} width - The width of the effect.
    * @param {number} height - The height of the effect.
    */
-  setSize(width, height) {
-    width = Math.max(1, Math.round(this.resolutionScale * width));
-    height = Math.max(1, Math.round(this.resolutionScale * height));
+  setSize(fullWidth, fullHeight) {
+    const width = Math.max(1, Math.round(this.resolutionScale * fullWidth));
+    const height = Math.max(1, Math.round(this.resolutionScale * fullHeight));
 
     this._resolution.value.set(width, height);
     this._ssgiRenderTarget.setSize(width, height);

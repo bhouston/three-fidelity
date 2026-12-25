@@ -278,10 +278,11 @@ function halton(index, base) {
   let result = 0;
   let f = 1;
 
-  while (index > 0) {
+  let i = index;
+  while (i > 0) {
     f /= base;
-    result += f * (index % base);
-    index = Math.floor(index / base);
+    result += f * (i % base);
+    i = Math.floor(i / base);
   }
 
   return result;

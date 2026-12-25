@@ -28,6 +28,7 @@ export async function createPerformanceSession(
       import('@three-fidelity/runtime'),
       import('./performance-config'),
     ]);
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- params come from the host page and may be absent.
     const config = performanceConfiguration(params ?? {});
     const previousRandom = Math.random;
     const random = runtime.seededRandom(config.seed);

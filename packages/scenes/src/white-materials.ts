@@ -32,7 +32,7 @@ export function makeMaterialsWhite(scene: Scene): void {
   const materials = new Set<Material>();
   scene.traverse((object) => {
     const mesh = object as Mesh;
-    if (mesh.isMesh)
+    if ((object as Partial<Mesh>).isMesh)
       for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) materials.add(material);
   });
   const textures = (): Set<Texture> =>
@@ -44,7 +44,8 @@ export function makeMaterialsWhite(scene: Scene): void {
   const originalTextures = textures();
   const whiteMaps = new Map<Texture, Texture>();
   for (const material of materials) {
-    const surface = material as MeshPhysicalMaterial;
+    // Not every material has every physical property.
+    const surface = material as Partial<MeshPhysicalMaterial> & Material;
     surface.color?.setRGB(1, 1, 1);
     surface.specularColor?.setRGB(1, 1, 1);
     surface.sheenColor?.setRGB(1, 1, 1);

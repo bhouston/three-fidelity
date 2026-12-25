@@ -112,7 +112,7 @@ async function createCornellBox(setup: Setup, ctx: SceneContext): Promise<SceneS
     const gltf = await ctx.loadGLTF('@/assets/models/gltf/Michelle.glb');
     const character = gltf.scene;
     character.traverse((child) => {
-      if ((child as Mesh).isMesh) shadowed(child);
+      if ((child as Partial<Mesh>).isMesh) shadowed(child);
     });
     character.scale.setScalar(10 / new Box3().setFromObject(character).getSize(new Vector3()).y);
     scene.add(character);

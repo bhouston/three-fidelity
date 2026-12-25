@@ -36,7 +36,7 @@ const renderers = [
   'three-new-ssr-additive-env',
   'three-new-ssr-capped-march',
 ];
-const selectedRenderers = process.env.SSR_RENDERERS?.split(',') || renderers;
+const selectedRenderers = process.env.SSR_RENDERERS?.split(',') ?? renderers;
 if (selectedRenderers.some((name) => !renderers.includes(name))) throw new Error('Unknown SSR renderer');
 const scenes = registry.scenes.filter(
   (scene) => (scene.id.startsWith('diag-') && scene.id !== 'diag-odd-size') || scene.id === 'steampunk-camera',
@@ -79,6 +79,7 @@ try {
             vendor: info.vendor,
             architecture: info.architecture,
             description: info.description,
+            // oxlint-disable-next-line typescript/no-unnecessary-condition -- Chrome versions differ in where they report a fallback adapter.
             fallback: info.isFallbackAdapter ?? adapter.isFallbackAdapter ?? false,
           });
           return adapter;

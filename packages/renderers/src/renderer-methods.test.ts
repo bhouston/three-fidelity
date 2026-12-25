@@ -8,7 +8,7 @@ import { createVXGIRenderer } from './vxgi.js';
 import { createVXGILightBakeRenderer } from './vxgi-light-bake.js';
 import { createRenderer as createPathTracerRenderer } from 'fidelity-kit-three-gpu-pathtracer';
 import { hierarchyExperiments, hierarchyImageName } from './types.js';
-import type { RendererName, HierarchyExperiment } from './types.js';
+import type { RendererName, HierarchyExperiment, SSRTemporalProfile } from './types.js';
 
 vi.mock('./three-new.js', () => ({ createThreeNewRenderer: vi.fn() }));
 vi.mock('./three-current.js', () => ({ createCurrentRenderer: vi.fn() }));
@@ -127,7 +127,7 @@ it('rejects unknown SSR temporal profiles before initializing a GPU', async () =
     createRenderer('three-new', {} as HTMLCanvasElement, {} as SceneInstance, {
       width: 1,
       height: 1,
-      ssrTemporalProfile: 'validtaed' as import('./types.js').SSRTemporalProfile,
+      ssrTemporalProfile: 'validtaed' as SSRTemporalProfile,
     }),
   ).toThrow('Unknown SSR temporal profile');
   expect(createThreeNewRenderer).not.toHaveBeenCalled();

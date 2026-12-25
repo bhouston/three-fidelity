@@ -46,6 +46,7 @@ try {
       const originalModule = GPUDevice.prototype.createShaderModule;
       GPUDevice.prototype.createShaderModule = function (descriptor) {
         if (shaderSalt)
+          // oxlint-disable-next-line eslint/no-param-reassign -- the patched method passes on the salted descriptor.
           descriptor = {
             ...descriptor,
             code: descriptor.code.replace(/\bnodeVar\d+\b/g, (identifier) => shaderSalt + '_' + identifier),

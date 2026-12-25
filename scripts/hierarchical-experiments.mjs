@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 // Run after pnpm build. Each scene/variant gets an isolated GPU process. Timings run sequentially.
 // node scripts/hierarchical-experiments.mjs --out .output/hierarchy --repeats 3
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 import { hierarchyExperiments, hierarchyImageName, ssgiWorkExperiments } from '../packages/renderers/dist/types.js';
 import { compareRgb, readRgb, psnrDrop } from '../packages/cli/dist/compare.js';
 import { createRequire } from 'node:module';

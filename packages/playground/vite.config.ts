@@ -93,7 +93,7 @@ export default defineConfig({
   // The playground is a local development tool; don't duplicate the large examples asset library in builds.
   build: {
     copyPublicDir: false,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         playground: fileURLToPath(new URL('./index.html', import.meta.url)),
         performance: fileURLToPath(new URL('./performance.html', import.meta.url)),

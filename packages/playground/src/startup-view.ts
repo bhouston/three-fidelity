@@ -31,7 +31,8 @@ export function showStartup(snapshot: StartupSnapshot) {
   node('startup').dataset.state = snapshot.state;
   node('startup-status').textContent =
     snapshot.state === 'loading'
-      ? `${phaseLabels[snapshot.phase as StartupPhase] ?? 'Loading'}…`
+      ? // oxlint-disable-next-line typescript/no-unnecessary-condition -- the phase is cast from a string that may not have a label.
+        `${phaseLabels[snapshot.phase as StartupPhase] ?? 'Loading'}…`
       : snapshot.state === 'failed'
         ? 'Load failed'
         : `${startupTime(snapshot.totalMs)} to first completed frame`;

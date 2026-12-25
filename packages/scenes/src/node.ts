@@ -8,8 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DOMParser } from '@xmldom/xmldom';
 import sharp from 'sharp';
 import { DataTexture, LoadingManager, MeshStandardMaterial, TextureLoader } from 'three';
-import type { Mesh, Object3D } from 'three';
-import type { Texture } from 'three';
+import type { Mesh, Object3D, Texture } from 'three';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { GLTFParser } from 'three/addons/loaders/GLTFLoader.js';
@@ -83,9 +82,9 @@ class InlineWorker {
   }
 
   postMessage(data: unknown): void {
-    data = structuredClone(data); // like a real worker: DRACOLoader sends every worker the same config object
+    const clone: unknown = structuredClone(data); // like a real worker: DRACOLoader sends every worker the same config object
     void this.ready.then(() => {
-      for (const listener of this.workerListeners) listener({ data });
+      for (const listener of this.workerListeners) listener({ data: clone });
     });
   }
 
@@ -163,7 +162,7 @@ export function createNodeSceneContext(examplesDir = threeExamplesDir, assetsDir
       );
       const library = `${pathToFileURL(path.join(repoRoot, 'submodules/ldraw-parts-library')).href}/`;
       const ldraw = new LDrawLoader(ldrawManager);
-      ldraw.setConditionalLineMaterial(LDrawConditionalLineMaterial as never);
+      ldraw.setConditionalLineMaterial(LDrawConditionalLineMaterial);
       await ldraw.preloadMaterials(`${library}colors/ldcfgalt.ldr`);
       // LDrawLoader normalizes reference paths but not embedded FILE names. Normalize both to the same keys.
       const text = (await readFile(resolveAsset(assetPath), 'utf8')).replace(
@@ -182,7 +181,7 @@ export function createNodeSceneContext(examplesDir = threeExamplesDir, assetsDir
       const lines: Mesh[] = [];
       model.traverse((c) => {
         if ((c as { isLineSegments?: boolean }).isLineSegments) lines.push(c as Mesh);
-        if ((c as Mesh).isMesh) ((c as Mesh).material as MeshStandardMaterial).roughness *= 0.25;
+        if ((c as Partial<Mesh>).isMesh) ((c as Mesh).material as MeshStandardMaterial).roughness *= 0.25;
       });
       for (const line of lines) line.removeFromParent();
       return model;
@@ -223,13 +222,13 @@ export function createNodeSceneContext(examplesDir = threeExamplesDir, assetsDir
       await Promise.all(textures);
       scene.scale.setScalar(1);
       scene.traverse((c) => {
-        const material = (c as Mesh).material as MeshStandardMaterial & { isMeshPhongMaterial?: boolean };
+        const material = (c as Mesh).material as (MeshStandardMaterial & { isMeshPhongMaterial?: boolean }) | undefined;
         if (material?.isMeshPhongMaterial) {
           (c as Mesh).material = new MeshStandardMaterial({
             color: material.color,
             roughness: material.roughness || 0,
             metalness: material.metalness || 0,
-            map: material.map || null,
+            map: material.map ?? null,
           });
         }
       });

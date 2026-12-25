@@ -1006,17 +1006,17 @@ class NewSSRNode extends Node {
    * @param {number} width - The width of the effect.
    * @param {number} height - The height of the effect.
    */
-  setSize(width, height) {
+  setSize(fullWidth, fullHeight) {
     if (this.temporalFilter) {
       // the upsample only runs at resolutionScale < 1; at full resolution the temporal result is used directly
       this._upsample = this.resolutionScale < 1;
-      if (this._upsample) this._upsampleTarget.setSize(width, height);
+      if (this._upsample) this._upsampleTarget.setSize(fullWidth, fullHeight);
       if (!this.accumulate) {
         this._textureNode.value = (this._upsample ? this._upsampleTarget : this._temporalTarget).texture;
       }
     }
-    width = Math.round(this.resolutionScale * width);
-    height = Math.round(this.resolutionScale * height);
+    const width = Math.round(this.resolutionScale * fullWidth);
+    const height = Math.round(this.resolutionScale * fullHeight);
 
     this._resolution.value.set(width, height);
     if (this._hiZ) for (const t of this._hiZTargets) t.setSize(width, height);
@@ -1078,9 +1078,7 @@ class NewSSRNode extends Node {
       return;
     }
 
-    if (this._importanceEnvironment === null) {
-      this._importanceEnvironment = new ImportanceSampledEnvironment(this.envImportanceSampling);
-    }
+    this._importanceEnvironment ??= new ImportanceSampledEnvironment(this.envImportanceSampling);
 
     this._importanceEnvironment.updateFrom(hdr);
     this._buildSSRMaterial();
@@ -1947,6 +1945,7 @@ class NewSSRNode extends Node {
       });
       const trace = (position, normal, direction, incident, coord, jitter, qualityOverride = null) => {
         // Keep per-ray quality and the primary surface's metalness gate explicit function inputs.
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- callers pass an override; the type comes from the null default.
         const marchQuality = qualityOverride === null ? this.quality.clamp() : float(qualityOverride).clamp();
         const traceMultiplier = skipTrace ? int(metalness.greaterThan(0.0)) : int(1);
         const result = traceRay(

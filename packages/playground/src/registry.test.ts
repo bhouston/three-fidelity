@@ -43,7 +43,7 @@ describe('shared project registry', () => {
     expect(new Set(entries.map((entry) => `${entry.scene.id}/${entry.renderer.id}`)).size).toBe(entries.length);
     expect(
       entries.every(
-        (entry) => entry.durationMs === 10000 && entry.params?.width === 1920 && entry.params?.height === 1080,
+        (entry) => entry.durationMs === 10000 && entry.params?.width === 1920 && entry.params.height === 1080,
       ),
     ).toBe(true);
   });
